@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>عيد ميلاد ابتسام | Birthday</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Great+Vibes&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #1a0a12 0%, #0a0306 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: pan-y pinch-zoom;
+        }
+        
+        .font-vibes {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes lidOpen {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-80px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.9; }
+        }
+        
+        .gift-box {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            touch-action: manipulation;
+        }
+        
+        .gift-box:active {
+            transform: scale(0.96);
+        }
+        
+        .candle {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            touch-action: manipulation;
+            display: inline-block;
+        }
+        
+        .candle:active {
+            transform: scale(0.95);
+        }
+        
+        .flame {
+            animation: flicker 0.3s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px #ff6600);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            z-index: 10;
+        }
+        
+        /* تحسينات الجوال */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 0.75rem;
+            }
+            .candle div:first-child {
+                width: 42px !important;
+                height: 95px !important;
+            }
+            .flame {
+                font-size: 30px !important;
+                top: -20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- قسم الهدية -->
+        <div id="giftSection">
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <p style="color: #FFD966cc; font-size: 1.2rem; margin-bottom: 0.75rem;">🎁 عندك هدية خاصة 🎁</p>
+                <h2 style="font-size: clamp(2rem, 7vw, 2.8rem); font-weight: bold; color: white;">
+                    يا <span style="color: #FFD966;">ابتسام</span>
+                </h2>
+            </div>
+            
+            <div class="gift-box" id="giftBox">
+                <div style="position: relative; width: 280px; height: 280px; margin: 0 auto;">
+                    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #FFD966 0%, #FF69B4 100%); border-radius: 1.5rem; box-shadow: 0 25px 40px rgba(0,0,0,0.4);"></div>
+                    <div id="giftLid" style="position: absolute; top: -28px; left: 0; right: 0; height: 56px; background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%); border-radius: 1rem 1rem 0 0; box-shadow: inset 0 2px 8px rgba(255,255,255,0.4), 0 4px 12px rgba(0,0,0,0.2); transition: all 0.35s ease;"></div>
+                    <div style="position: absolute; top: 50%; left: 0; right: 0; height: 10px; background: #FF1493; transform: translateY(-50%); box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; background: #FF1493; transform: translateX(-50%); box-shadow: 2px 0 8px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; left: 50%; top: 50%; width: 65px; height: 65px; background: #FF69B4; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 6px 16px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 2.2rem;">🎁</span>
+                    </div>
+                    <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.5rem;">
+                        <p style="color: white; font-weight: bold; font-size: 1rem; text-shadow: 0 2px 8px rgba(0,0,0,0.4); background: rgba(0,0,0,0.3); padding: 0.4rem 1rem; border-radius: 50px;">👆 اضغطي هنا 👆</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم عيد الميلاد -->
+        <div id="birthdaySection" class="hidden" style="width: 100%; max-width: 550px;">
+            <div style="text-align: center;">
+                <h1 class="font-vibes" style="font-size: clamp(2.8rem, 9vw, 4.5rem); color: #FFD966; margin-bottom: 0.5rem;">كل عام وأنتِ بخير</h1>
+                <h2 style="font-size: clamp(2rem, 6vw, 3rem); font-weight: bold; color: white; margin: 0.5rem 0;">
+                    يا <span style="color: #FF69B4;">ابتسام</span>
+                </h2>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 2rem; padding: 1.5rem; margin: 1.5rem 0;">
+                    <p style="font-size: clamp(1rem, 4vw, 1.2rem); color: #FFE4B5; line-height: 1.8;">
+                        ✨ في يوم ميلادك الجميل ✨<br>
+                        أتمنى لكِ سنة مليئة بالفرح والحب والسعادة 🎉<br>
+                        أنتِ نجم يضيء حياتنا 💫
+                    </p>
+                </div>
+                <div style="display: inline-block; background: rgba(255,105,180,0.25); backdrop-filter: blur(12px); border-radius: 60px; padding: 0.7rem 1.8rem; border: 1px solid rgba(255,217,102,0.6);">
+                    <p style="color: #FFD966; font-size: 1.2rem; font-weight: 500;">🎂 عيد ميلاد سعيد 🎂</p>
+                </div>
+            </div>
+            
+            <!-- الشموع - تصميم أنيق وجديد -->
+            <div style="display: flex; justify-content: center; align-items: flex-end; gap: 0.6rem; flex-wrap: wrap; margin: 2.5rem 0;">
+                <!-- شمعة 1 -->
+                <div class="candle" data-candle="0" style="position: relative; cursor: pointer;">
+                    <div style="width: 48px; height: 110px; background: linear-gradient(180deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); border-radius: 24px 24px 12px 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div class="flame" id="flame0" style="position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 42px; filter: drop-shadow(0 0 10px #ff8800);">🔥</div>
+                    <div style="position: absolute; bottom: -8px; left: 8px; right: 8px; height: 10px; background: #A0522D; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 6px; height: 20px; background: rgba(255,255,255,0.4); border-radius: 3px;"></div>
+                </div>
+                <!-- شمعة 2 -->
+                <div class="candle" data-candle="1" style="position: relative; cursor: pointer;">
+                    <div style="width: 48px; height: 110px; background: linear-gradient(180deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); border-radius: 24px 24px 12px 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div class="flame" id="flame1" style="position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 42px; filter: drop-shadow(0 0 10px #ff8800);">🔥</div>
+                    <div style="position: absolute; bottom: -8px; left: 8px; right: 8px; height: 10px; background: #A0522D; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 6px; height: 20px; background: rgba(255,255,255,0.4); border-radius: 3px;"></div>
+                </div>
+                <!-- شمعة 3 -->
+                <div class="candle" data-candle="2" style="position: relative; cursor: pointer;">
+                    <div style="width: 48px; height: 110px; background: linear-gradient(180deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); border-radius: 24px 24px 12px 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div class="flame" id="flame2" style="position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 42px; filter: drop-shadow(0 0 10px #ff8800);">🔥</div>
+                    <div style="position: absolute; bottom: -8px; left: 8px; right: 8px; height: 10px; background: #A0522D; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 6px; height: 20px; background: rgba(255,255,255,0.4); border-radius: 3px;"></div>
+                </div>
+                <!-- شمعة 4 -->
+                <div class="candle" data-candle="3" style="position: relative; cursor: pointer;">
+                    <div style="width: 48px; height: 110px; background: linear-gradient(180deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); border-radius: 24px 24px 12px 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div class="flame" id="flame3" style="position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 42px; filter: drop-shadow(0 0 10px #ff8800);">🔥</div>
+                    <div style="position: absolute; bottom: -8px; left: 8px; right: 8px; height: 10px; background: #A0522D; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 6px; height: 20px; background: rgba(255,255,255,0.4); border-radius: 3px;"></div>
+                </div>
+                <!-- شمعة 5 -->
+                <div class="candle" data-candle="4" style="position: relative; cursor: pointer;">
+                    <div style="width: 48px; height: 110px; background: linear-gradient(180deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); border-radius: 24px 24px 12px 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div class="flame" id="flame4" style="position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 42px; filter: drop-shadow(0 0 10px #ff8800);">🔥</div>
+                    <div style="position: absolute; bottom: -8px; left: 8px; right: 8px; height: 10px; background: #A0522D; border-radius: 5px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 6px; height: 20px; background: rgba(255,255,255,0.4); border-radius: 3px;"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">✨ اضغطي على الشمعة لتطفئيها ✨</p>
+                <p style="color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-top: 1rem;">💝 صُنعت بكل حب 💝</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script>
+        (function() {
+            // ألعاب نارية فقط - بدون عناصر عائمة
+            
+            // الكونفيتي الجميل
+            function fireConfetti() {
+                // انفجار كبير
+                confetti({
+                    particleCount: 180,
+                    spread: 95,
+                    origin: { y: 0.5 },
+                    colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFB6C1', '#FFA500', '#FF6347', '#FF6B6B'],
+                    startVelocity: 20,
+                    decay: 0.9
+                });
+                
+                // يسار
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 100,
+                        angle: 65,
+                        spread: 60,
+                        origin: { x: 0, y: 0.6 },
+                        colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFA500'],
+                        startVelocity: 22
+                    });
+                }, 150);
+                
+                // يمين
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 100,
+                        angle: 115,
+                        spread: 60,
+                        origin: { x: 1, y: 0.6 },
+                        colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFA500'],
+                        startVelocity: 22
+                    });
+                }, 150);
+                
+                // انفجار ثاني
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 120,
+                        spread: 100,
+                        origin: { y: 0.4 },
+                        colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFB6C1'],
+                        startVelocity: 18
+                    });
+                }, 400);
+                
+                // نجوم ذهبية
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 60,
+                        spread: 360,
+                        ticks: 90,
+                        gravity: 0.3,
+                        startVelocity: 20,
+                        shapes: ['star'],
+                        colors: ['#FFD700', '#FFA500', '#FF69B4'],
+                        origin: { y: 0.3 }
+                    });
+                }, 700);
+                
+                // موجة أخيرة
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 80,
+                        spread: 80,
+                        origin: { y: 0.5 },
+                        colors: ['#FF69B4', '#FF1493', '#FFD700'],
+                        startVelocity: 25
+                    });
+                }, 1000);
+            }
+            
+            // فتح الهدية
+            window.openGift = function() {
+                const giftSection = document.getElementById('giftSection');
+                const birthdaySection = document.getElementById('birthdaySection');
+                const giftLid = document.getElementById('giftLid');
+                
+                if (!giftSection || !birthdaySection) return;
+                
+                giftLid.style.animation = 'lidOpen 0.4s ease forwards';
+                
+                setTimeout(() => {
+                    giftSection.classList.add('hidden');
+                    birthdaySection.classList.remove('hidden');
+                    birthdaySection.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    
+                    fireConfetti();
+                    setTimeout(fireConfetti, 1000);
+                    setTimeout(fireConfetti, 2200);
+                    setTimeout(fireConfetti, 3500);
+                }, 350);
+            };
+            
+            // إطفاء الشمعة مع ألعاب نارية صغيرة
+            window.blowCandle = function(index) {
+                const flame = document.getElementById(`flame${index}`);
+                if (flame && flame.style.display !== 'none') {
+                    flame.style.display = 'none';
+                    
+                    // ألعاب نارية صغيرة عند إطفاء كل شمعة
+                    confetti({
+                        particleCount: 25,
+                        spread: 35,
+                        origin: { y: 0.7, x: 0.3 + index * 0.1 },
+                        colors: ['#FFD700', '#FF69B4', '#FFA500', '#FF6347'],
+                        startVelocity: 14,
+                        decay: 0.85
+                    });
+                    
+                    // إضافة تأثير ثاني
+                    setTimeout(() => {
+                        confetti({
+                            particleCount: 12,
+                            spread: 25,
+                            origin: { y: 0.68, x: 0.3 + index * 0.1 },
+                            colors: ['#FFD700', '#FF69B4'],
+                            startVelocity: 10
+                        });
+                    }, 80);
+                }
+            };
+            
+            // ربط الأحداث
+            document.getElementById('giftBox')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openGift();
+            });
+            
+            document.querySelectorAll('.candle').forEach((candle, idx) => {
+                candle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    blowCandle(idx);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
